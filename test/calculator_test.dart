@@ -75,6 +75,30 @@ void main() {
     expect(calculator.display, '5');
   });
 
+  test(
+    'AC prevents a stale accumulator from affecting the next calculation',
+    () {
+      calculator.digit(1);
+      calculator.digit(0);
+      calculator.selectOperation(Operation.add);
+      calculator.clear();
+      calculator.digit(5);
+      calculator.selectOperation(Operation.multiply);
+      calculator.digit(2);
+      calculator.equals();
+      expect(calculator.display, '10');
+    },
+  );
+
+  test('equals after a result leaves the result unchanged', () {
+    calculator.digit(6);
+    calculator.selectOperation(Operation.add);
+    calculator.digit(4);
+    calculator.equals();
+    calculator.equals();
+    expect(calculator.display, '10');
+  });
+
   test('division and subtraction support non-integer and negative results', () {
     calculator.digit(3);
     calculator.selectOperation(Operation.divide);
